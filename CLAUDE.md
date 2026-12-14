@@ -67,24 +67,57 @@ Comparar modelos de ensamble (Bagging, Random Forest, Boosting y Stacking) contr
 **Fuente:** INEI – Encuesta Nacional de Hogares (ENAHO), Condiciones de Vida y Pobreza, metodología actualizada, periodo anual.
 Portal: https://proyectos.inei.gob.pe/microdatos/
 
-**Nota:** estos mismos módulos (ENAHO 2014–2025: 200, 300 y 500) ya se descargaron para el trabajo de regresión bietápica. Se pueden reutilizar los **.dta originales**, pero la limpieza se rehace en este repositorio. No usar la `base_modelo` de ese trabajo: se construyó para predecir el ingreso y puede no tener `ocupinf`.
+**Nota:** los módulos se reutilizan del trabajo de regresión bietápica, pero la limpieza se rehace en este repositorio. No usar la `base_modelo` de ese trabajo.
 
-| Módulo | Archivo | Uso |
-|---|---|---|
-| 200 – Características de los miembros del hogar | `enaho01-AAAA-200.dta` | sexo, edad, parentesco, estado civil |
-| 300 – Educación | `enaho01a-AAAA-300.dta` | nivel educativo, lengua materna |
-| 500 – Empleo e ingresos | `enaho01a-AAAA-500.dta` | `ocupinf` (objetivo), `ocu500`, rama, tamaño de empresa, horas, factor de expansión |
+### Estructura real de `data/raw/` (revisada con `R/01b_revision_datos.R`)
 
-**Años:** 2022–2025, unidos en una sola base, con `anio` como variable. Si quedan pocos casos, ampliar a 2019–2025.
+Los archivos están en **CSV** (no .dta), tal como salen del zip del INEI:
+
+```
+data/raw/<año>/<código>-Modulo<NN>/Enaho01[a|A]-<año>-<módulo>.csv
+data/raw/<año>/<código>-Modulo<NN>/Diccionario*.pdf   (+ fichas, tablas CIIU/CNO)
+```
+
+| Año | Código INEI | Módulo 200 | Módulo 300 | Módulo 500 |
+|---|---|---|---|---|
+| 2018 | 634 | `Enaho01-2018-200.csv` | `Enaho01a-2018-300.csv` | `Enaho01a-2018-500.csv` |
+| 2019 | 687 | `Enaho01-2019-200.csv` | `Enaho01A-2019-300.csv` | `Enaho01a-2019-500.csv` |
+| 2020 | 737 | `Enaho01-2020-200.csv` | `Enaho01A-2020-300.csv` | `Enaho01A-2020-500.csv` |
+| 2021 | 759 | `Enaho01-2021-200.csv` | `Enaho01a-2021-300.csv` | `Enaho01a-2021-500.csv` |
+| 2022 | 784 | `Enaho01-2022-200.csv` | `Enaho01a-2022-300.csv` | `Enaho01a-2022-500.csv` |
+| 2023 | 906 | `Enaho01-2023-200.csv` | `Enaho01A-2023-300.csv` | `Enaho01a-2023-500.csv` |
+| 2024 | 966 | `Enaho01-2024-200.csv` | `Enaho01A-2024-300.csv` | `Enaho01a-2024-500.csv` |
+| 2025 | 1031 | `Enaho01-2025-200.csv` | `Enaho01A-2025-300.csv` | `Enaho01a-2025-500.csv` |
+
+Particularidades (todas resueltas en `R/00_utilidades.R`, usar siempre `ubicar_modulo()` y `leer_enaho()`):
+- El nombre cambia de mayúsculas (`Enaho01a` / `Enaho01A`) y el módulo 03 trae además un `…-300A.csv` que **no** se usa.
+- Codificación **latin1**. Separador **coma** en 2018–2024 y **punto y coma** en 2025; en 2025 los decimales usan **coma** (`fac500a` = `"150,298"`): convertir con `a_numero()`.
+- Leer todo como texto para conservar ceros a la izquierda (`ubigeo`, `conglome`, `vivienda`); los blancos `" "` son NA.
+- Los CSV **no traen etiquetas**: los códigos se leen del diccionario PDF de cada carpeta (`etiquetas_diccionario()`).
+- **`ocupinf` y `emplpsec` NO existen en 2024 ni 2025** (ni en los CSV ni en el diccionario). Todas las demás variables candidatas tienen el mismo nombre en 2019–2025.
+
+| Módulo | Uso |
+|---|---|
+| 200 – Características de los miembros del hogar | sexo, edad, parentesco, estado civil, residencia (`p204`–`p206`) |
+| 300 – Educación | nivel educativo, lengua materna |
+| 500 – Empleo e ingresos | `ocupinf` (objetivo), `ocu500`, rama, tamaño de empresa, horas, factor de expansión |
+
+**Años elegidos: 2019–2023**, unidos en una sola base, con `anio` como variable (son los únicos con `ocupinf`). Ocupados de Puno con `ocupinf`: 2019 = 2 346, 2020 = 2 118, 2021 = 2 111, 2022 = 2 030, 2023 = 1 847 → **10 452 casos, de ellos 990 formales (~9,5 %)**. Informalidad expandida (`fac500a`): 87–91 % según el año, coherente con el ~88 % del IPE. 2020 (pandemia) se incluye; probar en el EDA si se comporta distinto. **Decisión cerrada:** 2024–2025 no se usan y no se reconstruye `ocupinf` (habría requerido el módulo 400 de salud y validarla contra 2019–2023). `R/01b_revision_datos.R` sigue revisando 2019–2025 solo para documentar que `ocupinf` falta en esos años.
 
 **Llaves para unir los módulos (nivel persona):** `anio`, `conglome`, `vivienda`, `hogar`, `codperso`.
 
 **Filtros:**
 - Departamento Puno: los dos primeros dígitos de `ubigeo` son `"21"`.
-- Población ocupada: `ocu500 == 1`.
-- Residentes habituales (revisar en el diccionario la variable de residencia del módulo 200).
+- Población ocupada: `ocu500 == 1` (códigos: 1 ocupado, 2 desocupado abierto, 3 desocupado oculto, 4 no PEA; en los datos aparece también 0).
+- Residentes habituales: `(p204 == 1 & p205 == 2) | (p204 == 2 & p206 == 1)` (criterio INEI; `p204` miembro del hogar, `p205` ausente 30+ días, `p206` presente 30+ días).
 
-### Variables candidatas (verificar nombres y códigos en el diccionario de cada año)
+### Códigos que cambian entre años (verificados en los datos de Puno)
+- `p300a` (lengua materna): desde 2020 se agregan códigos 10–15 (lenguas amazónicas) y desde 2023 aparece `99` (missing). En Puno prácticamente solo hay 1 quechua, 2 aimara, 4 castellano → agrupar el resto en "otra".
+- `p301a` (nivel educativo): códigos 1–12 en todos los años (el diccionario 2023 omite el 3 "primaria incompleta", pero sí está en los datos); `99` desde 2023.
+- `ocu500`: los diccionarios de 2021 en adelante no listan los códigos; se toman del de 2019.
+- `p507` y `p512a`: mismos códigos en todos los años.
+
+### Variables candidatas
 
 | Variable | Descripción aproximada | Módulo |
 |---|---|---|
@@ -105,6 +138,18 @@ Portal: https://proyectos.inei.gob.pe/microdatos/
 ### ⚠️ Fuga de información (data leakage)
 
 `ocupinf` se **construye** a partir de otras preguntas del módulo 500. **No usar como predictoras** las variables que la definen: registro en la SUNAT o RUC de la empresa (`p510a1` u otras similares), tipo de contrato, aporte del empleador a EsSalud o seguro de salud, afiliación a sistema de pensiones, etc. Si entran al modelo, este "hace trampa" y logra métricas artificialmente perfectas. `p507` (categoría ocupacional) define parcialmente la clase (el trabajador familiar no remunerado siempre es informal): se puede usar, pero hay que explicarlo y probar el modelo con y sin ella.
+
+Comprobado en Puno 2019–2023 (`outputs/tablas/revision_fuga_ocupinf.csv`, % de informales por categoría):
+
+| Variable | Evidencia | Decisión |
+|---|---|---|
+| `emplpsec` | derivada de `ocupinf` (vacía en todos los formales) | **excluir** |
+| `p510a1` (registro SUNAT) | "no registrado" → 100 % informal | **excluir** |
+| `p511a` (tipo de contrato) | sin contrato → 99,6 %; indefinido → 1,5 %; CAS → 0 % | **excluir** |
+| `p558a1`–`p558a5` (pensiones) | "no afiliado" → 98,4 % informal | **excluir** |
+| `p510` (para quién trabaja: público/privado) | no la define: Adm. pública 24 % informal, privado 91 %; vacía para no asalariados | se puede usar (opcional) |
+| `p507` (categoría ocupacional) | TFNR (5) y "otro" (7) → 100 %; independiente → 97 %; empleado → 46 % | usar con cuidado; modelos **con y sin** |
+| `p512a` (tamaño de empresa) | no entra en la definición del INEI | se puede usar |
 
 ---
 
@@ -137,10 +182,12 @@ informalidad-puno-ensambles/
 ├── .gitignore              # excluye data/raw/
 ├── renv.lock               # versiones de paquetes (renv)
 ├── data/
-│   ├── raw/                # .dta originales de la ENAHO (NO se suben)
+│   ├── raw/                # CSV originales de la ENAHO por año (NO se suben)
 │   └── processed/          # puno_ocupados.csv (sí se sube, es liviano)
 ├── R/
-│   ├── 01_descarga.R       # descarga los módulos desde el INEI
+│   ├── 00_utilidades.R     # ubicar_modulo(), leer_enaho(), etiquetas del diccionario
+│   ├── 01_descarga.R       # verifica data/raw/ y descarga solo lo que falta
+│   ├── 01b_revision_datos.R # inventario, Puno, ocupinf, etiquetas y fuga
 │   ├── 02_limpieza_union.R # une 200+300+500, filtra Puno y ocupados
 │   ├── 03_eda.R            # análisis exploratorio
 │   ├── 04_preprocesamiento.R
@@ -154,8 +201,8 @@ informalidad-puno-ensambles/
 ```
 
 **Descarga desde el INEI.** El patrón de URL es:
-`https://proyectos.inei.gob.pe/iinei/srienaho/descarga/STATA/<codigo_encuesta>-Modulo<NN>.zip`
-(NN = 02, 03, 05). El código de encuesta cambia cada año (por ejemplo, 2022 = 784 y 2023 = 906). **Verificar en el portal los códigos de 2024 y 2025** antes de usarlos.
+`https://proyectos.inei.gob.pe/iinei/srienaho/descarga/CSV/<codigo_encuesta>-Modulo<NN>.zip`
+(NN = 02, 03, 05; cambiar `CSV` por `STATA` para .dta). Códigos de encuesta tomados de las carpetas existentes: 2018 = 634, 2019 = 687, 2020 = 737, 2021 = 759, 2022 = 784, 2023 = 906, 2024 = 966, 2025 = 1031. `R/01_descarga.R` no descarga nada si el archivo ya existe; la ruta de descarga CSV no se ha probado porque todos los archivos ya estaban.
 
 ---
 
