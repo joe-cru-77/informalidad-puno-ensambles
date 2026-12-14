@@ -16,6 +16,7 @@
 #            5. Interpretación: importancia por permutación y dependencia
 #               parcial (RF y stacking).
 #            6. Modelo final.
+#            7. Conclusiones en lenguaje sencillo (asociación, no causalidad).
 # Lee      : outputs/modelos/preparacion.rds, res_base_bagging.rds,
 #            res_boosting_stacking.rds, stack_final.rds
 #            outputs/tablas/cv_todos_modelos.csv
@@ -450,7 +451,12 @@ guardar(g_imp, "test_importancia_permutacion.png", ancho = 10, alto = 5)
 # ---- 7. Interpretación: dependencia parcial (PDP) ----
 # Para cada valor de la variable, se fija ese valor en TODOS los trabajadores
 # (de una muestra del test) y se promedia la probabilidad predicha de ser
-# FORMAL. Muestra el efecto "promedio" de la variable, manteniendo el resto.
+# FORMAL. Describe cómo se asocia cada valor de la variable con la predicción
+# del modelo, con el resto de características fijas.
+# OJO: la dependencia parcial NO implica causalidad. Muestra lo que aprendió
+# el modelo de datos observacionales (asociaciones), no el efecto que tendría
+# cambiar esa característica a un trabajador; además, las variables están
+# correlacionadas entre sí (p. ej. tamaño de empresa, rama y educación).
 vars_pdp <- importancia |>
   filter(modelo == "rf") |>
   slice_max(perdida_auc, n = 3) |>
@@ -513,9 +519,9 @@ graf_pdp <- function(v) {
 
 g_pdp <- wrap_plots(map(vars_pdp, graf_pdp), nrow = 1, guides = "collect") +
   plot_annotation(
-    title = "Dependencia parcial: cómo cambia la probabilidad de ser formal",
+    title = "Dependencia parcial: probabilidad predicha de ser formal según cada variable",
     subtitle = "Promedio sobre 800 trabajadores del test, fijando cada valor de la variable y manteniendo el resto",
-    caption = fuente,
+    caption = paste(fuente, "Muestra asociaciones aprendidas por el modelo, no efectos causales."),
     theme = theme(plot.title = element_text(face = "bold", size = 13))) &
   theme(legend.position = "top")
 guardar(g_pdp, "test_dependencia_parcial.png", ancho = 12, alto = 5)
@@ -542,6 +548,56 @@ saveRDS(list(pred_test = pred_test, tabla_test = tabla_test, boot = boot,
              perf_umbral = perf_umbral, umbral_youden = umbral_youden,
              importancia = importancia, pdp = pdp, cv_vs_test = cv_vs_test),
         here("outputs", "modelos", "res_evaluacion.rds"), compress = "xz")
+
+# ---- 9. Conclusiones (para el video y el README) ----
+# Las cifras se calculan con los resultados de arriba. La conclusión 5 usa
+# lenguaje de asociación: la dependencia parcial describe predicciones del
+# modelo, no efectos causales.
+pct <- function(x, dig = 0) paste0(formatC(100 * x, format = "f", digits = dig,
+                                           decimal.mark = ","), " %")
+dec <- function(x) formatC(x, format = "f", digits = 3, decimal.mark = ",")
+m   <- \(mod, met) tabla_test[[met]][tabla_test$modelo == mod]
+p_rf <- \(v, val) pdp$p_formal[pdp$variable == v & pdp$valor == val &
+                                 pdp$modelo == "Random Forest"]
+ens <- c("rf", "c50", "xgb", "voting", "stacking")
+
+# Modelos clasificados con el umbral 0,5 (sin ajuste de umbral ni submuestreo)
+umbral_05 <- !tabla_test$modelo %in% c("rf_umbral", "rf_downsample")
+cat("\n=== Conclusiones ===\n")
+cat(sprintf(paste0(
+  "1. La exactitud engaña: con umbral 0,5 todos los modelos superan el %s de exactitud,\n",
+  "   pero ninguno detecta más del %s de los formales. Decir \"todos son\n",
+  "   informales\" ya acertaría en el %s de los casos.\n"),
+  pct(min(tabla_test$accuracy[umbral_05])), pct(max(tabla_test$spec[umbral_05])),
+  pct(mean(test$informal == "informal"))))
+cat(sprintf(paste0(
+  "2. Los ensambles superan al árbol individual (AUC %s frente a %s–%s), aunque\n",
+  "   entre ellos las diferencias son mínimas y sus IC 95 %% se superponen.\n"),
+  dec(m("arbol", "roc_auc")), dec(min(tabla_test$roc_auc[tabla_test$modelo %in% ens])),
+  dec(max(tabla_test$roc_auc[tabla_test$modelo %in% ens]))))
+cat(sprintf(paste0(
+  "3. Ajustar el umbral ≈ submuestrear: con el umbral de Youden (%s, elegido en la CV)\n",
+  "   el RF detecta el %s de los formales (exactitud balanceada %s), igual que el RF\n",
+  "   con submuestreo (%s; %s), sin reentrenar el modelo.\n"),
+  format(umbral_youden, decimal.mark = ","), pct(m("rf_umbral", "spec")),
+  dec(m("rf_umbral", "bal_accuracy")), pct(m("rf_downsample", "spec")),
+  dec(m("rf_downsample", "bal_accuracy"))))
+top3 <- importancia |> filter(modelo == "rf") |> slice_max(perdida_auc, n = 3) |>
+  pull(variable_etq)
+cat(sprintf(paste0(
+  "4. Las variables con más peso en las predicciones son: %s.\n",
+  "   Sexo, lengua materna y tamaño del hogar aportan poco una vez conocidas esas.\n"),
+  paste(tolower(top3), collapse = ", ")))
+cat(sprintf(paste0(
+  "5. Según el modelo (asociación, no causalidad): los trabajadores de empresas de más\n",
+  "   de 100 personas tienen una probabilidad predicha de ser formales de ~%s, frente\n",
+  "   a ~%s en empresas de hasta 20; con educación superior universitaria, ~%s frente\n",
+  "   a ~%s sin nivel o con inicial; en agropecuario y pesca, ~%s. La dependencia\n",
+  "   parcial no implica causalidad: describe asociaciones en datos observacionales,\n",
+  "   y estas variables están correlacionadas entre sí.\n"),
+  pct(p_rf("tamano_empresa", "mas_de_100")), pct(p_rf("tamano_empresa", "hasta_20")),
+  pct(p_rf("nivel_educ", "sup_univ")), pct(p_rf("nivel_educ", "sin_nivel_inicial")),
+  pct(p_rf("rama", "agropecuario_pesca"))))
 
 message("\n✔ Guardado: outputs/modelos/modelo_final.rds y res_evaluacion.rds")
 message("✔ Guardado: outputs/tablas/test_*.csv")
