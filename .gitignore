@@ -14,3 +14,6 @@ data/raw/*
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Configuración local de Claude Code
+.claude/settings.json
