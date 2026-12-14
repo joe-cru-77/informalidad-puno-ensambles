@@ -1,0 +1,7 @@
+variable,categoria,n,n_informal,pct_informal_muestra,pct_informal
+categoria_ocup,empleado,1124,503,44.7508896797153,50.74333093618216
+categoria_ocup,empleador,187,137,73.2620320855615,69.30575038466985
+categoria_ocup,familiar_no_remunerado,1962,1962,100,100.00000000000001
+categoria_ocup,independiente,5030,4879,96.99801192842943,95.42091203201379
+categoria_ocup,obrero,1778,1648,92.68841394825647,92.65432885760332
+categoria_ocup,otro,92,91,98.91304347826086,97.30717097066088

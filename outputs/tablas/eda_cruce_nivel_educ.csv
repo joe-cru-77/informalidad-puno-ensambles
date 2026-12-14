@@ -1,0 +1,6 @@
+variable,categoria,n,n_informal,pct_informal_muestra,pct_informal
+nivel_educ,primaria,3502,3457,98.71501998857795,98.16226673618183
+nivel_educ,secundaria,3905,3730,95.51856594110116,94.66243451466154
+nivel_educ,sin_nivel_inicial,760,760,100,100
+nivel_educ,sup_no_univ,831,593,71.3598074608905,71.97965934878104
+nivel_educ,sup_univ,1172,677,57.76450511945392,65.47023988861136

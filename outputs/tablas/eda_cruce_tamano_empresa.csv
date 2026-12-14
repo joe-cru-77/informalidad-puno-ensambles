@@ -1,0 +1,4 @@
+variable,categoria,n,n_informal,pct_informal_muestra,pct_informal
+tamano_empresa,21_a_100,200,139,69.5,74.29338295598974
+tamano_empresa,hasta_20,9110,8869,97.35455543358947,96.42933588887497
+tamano_empresa,mas_de_100,841,212,25.208085612366233,27.664588839260464

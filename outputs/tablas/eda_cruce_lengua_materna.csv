@@ -1,0 +1,5 @@
+variable,categoria,n,n_informal,pct_informal_muestra,pct_informal
+lengua_materna,aimara,3379,3172,93.87392719739567,91.891823096246
+lengua_materna,castellano,2167,1754,80.94139363174897,84.71176431585
+lengua_materna,otra,14,14,100,100
+lengua_materna,quechua,4612,4279,92.77970511708587,90.52797760731804

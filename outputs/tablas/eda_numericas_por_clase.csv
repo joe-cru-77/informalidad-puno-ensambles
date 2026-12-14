@@ -1,0 +1,7 @@
+variable,informal,n,media,mediana,p25,p75
+edad,informal,9220,46.203036876355746,46,31,61
+edad,formal,953,45.530954879328434,46,35,56
+horas_semana,informal,9220,33.64501084598699,32,20,48
+horas_semana,formal,953,38.249737670514165,40,29,48
+tamano_hogar,informal,9220,3.4876355748373102,3,2,5
+tamano_hogar,formal,953,3.7492130115424973,4,3,5

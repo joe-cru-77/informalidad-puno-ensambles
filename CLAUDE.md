@@ -151,6 +151,10 @@ Comprobado en Puno 2019–2023 (`outputs/tablas/revision_fuga_ocupinf.csv`, % de
 | `p507` (categoría ocupacional) | TFNR (5) y "otro" (7) → 100 %; independiente → 97 %; empleado → 46 % | usar con cuidado; modelos **con y sin** |
 | `p512a` (tamaño de empresa) | no entra en la definición del INEI | se puede usar |
 
+Notas para el modelado (sobre las variables de `puno_ocupados.csv`):
+- **Escenario "sin `p507`"**: se excluyen **`categoria_ocup` y `sector`**, porque la categoría `no_asalariado` de `sector` replica `p507` (es exactamente `p507` ∈ {1, 2, 5}). Dejar `sector` metería por la puerta de atrás la información que se quiere sacar.
+- **`tamano_empresa`** (22 NA, 0,2 %, todos empleados formales): se imputa con la **moda** en la receta (`step_impute_mode()`), sin crear una categoría propia para los NA.
+
 ---
 
 ## 6. Modelos a comparar
