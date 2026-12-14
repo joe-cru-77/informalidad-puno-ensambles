@@ -1,0 +1,81 @@
+escenario,familia,modelo,modelo_etq,hiperparametros,metrica,media,error_estandar,n_pliegues
+completo,Línea base,logistica,Regresión logística,-,roc_auc,0.9698875716176522,0.0023648504243045706,5
+completo,Línea base,logistica,Regresión logística,-,bal_accuracy,0.8359423643099311,0.003918579285781022,5
+completo,Línea base,logistica,Regresión logística,-,sens,0.9818166815892012,7.86207140804071e-4,5
+completo,Línea base,logistica,Regresión logística,-,spec,0.690068047030661,0.0076205233137359015,5
+completo,Línea base,logistica,Regresión logística,-,accuracy,0.954288050692476,0.0015159893468654935,5
+completo,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,roc_auc,0.9448096416038722,0.005070708821628229,5
+completo,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,bal_accuracy,0.8378833154626653,0.006165122251335011,5
+completo,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,sens,0.9775879286210363,0.0020249296889891084,5
+completo,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,spec,0.6981787023042941,0.012200560476726014,5
+completo,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,accuracy,0.9512150609569171,0.002918374215371935,5
+completo,Bagging,bagging,Bagged trees,-,roc_auc,0.9665060760082086,0.0016244609748644002,5
+completo,Bagging,bagging,Bagged trees,-,bal_accuracy,0.8448792682703721,0.0032396118102441286,5
+completo,Bagging,bagging,Bagged trees,-,sens,0.9830336612762479,0.0012493741044950787,5
+completo,Bagging,bagging,Bagged trees,-,spec,0.7067248752644962,0.005555334266400933,5
+completo,Bagging,bagging,Bagged trees,-,accuracy,0.9569914329594723,0.0018355834760796848,5
+completo,Bagging,rf,Random Forest,mtry = 3; min_n = 2,roc_auc,0.974600819925155,4.8462548397157384e-4,5
+completo,Bagging,rf,Random Forest,mtry = 3; min_n = 2,bal_accuracy,0.8397056332983149,0.0023940236723911383,5
+completo,Bagging,rf,Random Forest,mtry = 3; min_n = 2,sens,0.9880596146782241,0.0014363506258120886,5
+completo,Bagging,rf,Random Forest,mtry = 3; min_n = 2,spec,0.6913516519184058,0.0034533537027777246,5
+completo,Bagging,rf,Random Forest,mtry = 3; min_n = 2,accuracy,0.9600634411021627,0.0018561355545292258,5
+completo,Bagging,rf_downsample,Random Forest + submuestreo,mtry = 3; min_n = 2,roc_auc,0.9732675000742004,9.28634238791503e-4,5
+completo,Bagging,rf_downsample,Random Forest + submuestreo,mtry = 3; min_n = 2,bal_accuracy,0.9054432148132823,0.0018114038721529452,5
+completo,Bagging,rf_downsample,Random Forest + submuestreo,mtry = 3; min_n = 2,sens,0.902273202189255,0.004534376751137255,5
+completo,Bagging,rf_downsample,Random Forest + submuestreo,mtry = 3; min_n = 2,spec,0.9086132274373097,0.00391000741908318,5
+completo,Bagging,rf_downsample,Random Forest + submuestreo,mtry = 3; min_n = 2,accuracy,0.9029237876195467,0.003904371052103867,5
+completo,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,roc_auc,0.9754230684552191,0.0012294948418279915,5
+completo,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,bal_accuracy,0.8554009165693405,0.003743529912281719,5
+completo,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,sens,0.9844018488693248,8.283846029223166e-4,5
+completo,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,spec,0.7263999842693563,0.008104389980799206,5
+completo,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,accuracy,0.9600636676235939,4.396905299301779e-4,5
+completo,Boosting,xgb,XGBoost,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,roc_auc,0.9704296427117867,0.0010336157490009805,5
+completo,Boosting,xgb,XGBoost,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,bal_accuracy,0.8382961355237443,0.004363244634165629,5
+completo,Boosting,xgb,XGBoost,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,sens,0.9848051629881361,0.0014349265407370378,5
+completo,Boosting,xgb,XGBoost,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,spec,0.6917871080593523,0.009992070983478261,5
+completo,Boosting,xgb,XGBoost,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,accuracy,0.957114132068035,0.0012853041631028046,5
+completo,Boosting,xgb_downsample,XGBoost + submuestreo,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,roc_auc,0.9674136619982311,0.0014948820557935789,5
+completo,Boosting,xgb_downsample,XGBoost + submuestreo,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,bal_accuracy,0.9044426503223852,0.003798294860694415,5
+completo,Boosting,xgb_downsample,XGBoost + submuestreo,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,sens,0.9087902502115232,0.0027403103864504993,5
+completo,Boosting,xgb_downsample,XGBoost + submuestreo,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,spec,0.9000950504332473,0.009810348681703997,5
+completo,Boosting,xgb_downsample,XGBoost + submuestreo,mtry = 7; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,accuracy,0.9080849274149827,0.0017088225436685852,5
+completo,Ensamble heterogéneo,voting,Voting suave (log + RF + XGB),promedio de probabilidades,roc_auc,0.975835493592915,8.773228359388918e-4,5
+completo,Ensamble heterogéneo,voting,Voting suave (log + RF + XGB),promedio de probabilidades,bal_accuracy,0.8396576309082543,0.006288846696833287,5
+completo,Ensamble heterogéneo,voting,Voting suave (log + RF + XGB),promedio de probabilidades,sens,0.9867036437450657,0.0014411447491296683,5
+completo,Ensamble heterogéneo,voting,Voting suave (log + RF + XGB),promedio de probabilidades,spec,0.6926116180714429,0.01322073781748038,5
+completo,Ensamble heterogéneo,voting,Voting suave (log + RF + XGB),promedio de probabilidades,accuracy,0.9588341092950804,0.0020705412243333136,5
+completo,Ensamble heterogéneo,stacking,Stacking (lasso),"lasso, penalización = 0.018; 4 miembros",roc_auc,0.9755668162797183,6.808606898799895e-4,5
+completo,Ensamble heterogéneo,stacking,Stacking (lasso),"lasso, penalización = 0.018; 4 miembros",bal_accuracy,0.8276921801791473,0.0036389036161227272,5
+completo,Ensamble heterogéneo,stacking,Stacking (lasso),"lasso, penalización = 0.018; 4 miembros",sens,0.9886038624552529,9.65357977044842e-4,5
+completo,Ensamble heterogéneo,stacking,Stacking (lasso),"lasso, penalización = 0.018; 4 miembros",spec,0.6667804979030415,0.0064303301268603,5
+completo,Ensamble heterogéneo,stacking,Stacking (lasso),"lasso, penalización = 0.018; 4 miembros",accuracy,0.9582201607094047,0.0017840859358044146,5
+sin_p507,Línea base,logistica,Regresión logística,-,roc_auc,0.964893105429276,0.0016128479440267246,5
+sin_p507,Línea base,logistica,Regresión logística,-,bal_accuracy,0.8293129648763872,0.007190503432389991,5
+sin_p507,Línea base,logistica,Regresión logística,-,sens,0.9830452079488449,0.0014520784059784218,5
+sin_p507,Línea base,logistica,Regresión logística,-,spec,0.6755807218039293,0.014629165830956217,5
+sin_p507,Línea base,logistica,Regresión logística,-,accuracy,0.9541659556410632,0.0010358629041178039,5
+sin_p507,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,roc_auc,0.9374853037322878,0.01294968435376655,5
+sin_p507,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,bal_accuracy,0.821138820211663,0.006267237222964909,5
+sin_p507,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,sens,0.9805989241147948,0.0011229450749469846,5
+sin_p507,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,spec,0.6616787163085311,0.01190081683297197,5
+sin_p507,Línea base,arbol,Árbol de decisión,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,accuracy,0.9504787152912537,0.002206824212189601,5
+sin_p507,Bagging,bagging,Bagged trees,-,roc_auc,0.9625999502694703,0.0019417418572375846,5
+sin_p507,Bagging,bagging,Bagged trees,-,bal_accuracy,0.8343681126789265,0.004126956444361476,5
+sin_p507,Bagging,bagging,Bagged trees,-,sens,0.985207443469332,0.001310129351684334,5
+sin_p507,Bagging,bagging,Bagged trees,-,spec,0.6835287818885212,0.007630753131684643,5
+sin_p507,Bagging,bagging,Bagged trees,-,accuracy,0.9567456572066283,0.001970454416352097,5
+sin_p507,Bagging,rf,Random Forest,mtry = 6; min_n = 15,roc_auc,0.969462131446491,8.044300449664482e-4,5
+sin_p507,Bagging,rf,Random Forest,mtry = 6; min_n = 15,bal_accuracy,0.8335800126321495,0.0044405077278901,5
+sin_p507,Bagging,rf,Random Forest,mtry = 6; min_n = 15,sens,0.9873822936283522,0.0010766860555658777,5
+sin_p507,Bagging,rf,Random Forest,mtry = 6; min_n = 15,spec,0.6797777316359468,0.008913705533741772,5
+sin_p507,Bagging,rf,Random Forest,mtry = 6; min_n = 15,accuracy,0.9583430863393986,0.001633545161172653,5
+sin_p507,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,roc_auc,0.9692336397923224,0.0016229577631529878,5
+sin_p507,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,bal_accuracy,0.8431019393549123,0.004116196939012858,5
+sin_p507,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,sens,0.9852086192353063,8.439299851596699e-4,5
+sin_p507,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,spec,0.7009952594745182,0.008674596753764693,5
+sin_p507,Boosting,c50,C5.0 boosting (AdaBoost),trees = 100,accuracy,0.9584662384908237,7.45521413488725e-4,5
+sin_p507,Boosting,xgb,XGBoost,mtry = 6; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,roc_auc,0.966971909349966,0.0015386670034760461,5
+sin_p507,Boosting,xgb,XGBoost,mtry = 6; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,bal_accuracy,0.8334239893629833,0.0099371645805376,5
+sin_p507,Boosting,xgb,XGBoost,mtry = 6; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,sens,0.9848049926554621,0.00203030254801042,5
+sin_p507,Boosting,xgb,XGBoost,mtry = 6; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,spec,0.6820429860705045,0.021712740838493796,5
+sin_p507,Boosting,xgb,XGBoost,mtry = 6; trees = 1200; min_n = 4; tree_depth = 8; learn_rate = 0.00834; loss_reduction = 0.0264; sample_size = 0.763,accuracy,0.9562541812080841,0.0010400082800030171,5

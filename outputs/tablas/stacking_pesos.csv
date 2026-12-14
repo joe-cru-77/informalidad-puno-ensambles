@@ -1,0 +1,5 @@
+modelo,miembro,clase,peso
+bagging,completo__baggingpre0_mod0_post0,formal,2.0089231192145944
+rf,completo__rfpre0_mod09_post0,formal,1.8509425579308045
+logistica,completo__logisticapre0_mod0_post0,formal,1.5314518882519659
+rf,completo__rfpre0_mod05_post0,formal,1.4043566445297342
