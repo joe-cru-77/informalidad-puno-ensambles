@@ -1,0 +1,31 @@
+variable,valor,orden,modelo,p_formal,valor_etq
+rama,agropecuario_pesca,1,Random Forest,0.05856416841921224,Agropecuario y pesca
+rama,agropecuario_pesca,1,Stacking,0.059778082928459535,Agropecuario y pesca
+rama,mineria,2,Random Forest,0.07599730583423193,Minería
+rama,mineria,2,Stacking,0.07521450602776573,Minería
+rama,manufactura,3,Random Forest,0.08544781177832336,Manufactura
+rama,manufactura,3,Stacking,0.08799407480515813,Manufactura
+rama,construccion,4,Random Forest,0.09086923871894916,Construcción
+rama,construccion,4,Stacking,0.07468399612771069,Construcción
+rama,comercio,5,Random Forest,0.10006651082429148,Comercio
+rama,comercio,5,Stacking,0.0971939173463728,Comercio
+rama,transporte_comunicaciones,6,Random Forest,0.09826328206789568,Transporte y comunic.
+rama,transporte_comunicaciones,6,Stacking,0.08374918020007313,Transporte y comunic.
+rama,servicios,7,Random Forest,0.1571034157511706,Servicios
+rama,servicios,7,Stacking,0.11178533214563736,Servicios
+tamano_empresa,hasta_20,1,Random Forest,0.0638675167364175,Hasta 20
+tamano_empresa,hasta_20,1,Stacking,0.06626822571899099,Hasta 20
+tamano_empresa,21_a_100,2,Random Forest,0.20057045499089982,21 a 100
+tamano_empresa,21_a_100,2,Stacking,0.1637456715295844,21 a 100
+tamano_empresa,mas_de_100,3,Random Forest,0.32319858235388493,Más de 100
+tamano_empresa,mas_de_100,3,Stacking,0.27069756327168953,Más de 100
+nivel_educ,sin_nivel_inicial,1,Random Forest,0.05043877300775972,Sin nivel / inicial
+nivel_educ,sin_nivel_inicial,1,Stacking,0.0402709380580137,Sin nivel / inicial
+nivel_educ,primaria,2,Random Forest,0.0523530329103422,Primaria
+nivel_educ,primaria,2,Stacking,0.051109137930285105,Primaria
+nivel_educ,secundaria,3,Random Forest,0.06291388633299957,Secundaria
+nivel_educ,secundaria,3,Stacking,0.06159238879082835,Secundaria
+nivel_educ,sup_no_univ,4,Random Forest,0.10752128997093525,Superior no univ.
+nivel_educ,sup_no_univ,4,Stacking,0.09918307421481826,Superior no univ.
+nivel_educ,sup_univ,5,Random Forest,0.12735935711655372,Superior univ.
+nivel_educ,sup_univ,5,Stacking,0.11040718140069034,Superior univ.
