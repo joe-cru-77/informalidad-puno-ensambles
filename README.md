@@ -303,8 +303,8 @@ clase <- ifelse(prob$.pred_informal >= modelo$umbral, "informal", "formal")
 
 ## 10. Autor
 
-- **Nombre:** [Nombre completo]
-- **Código:** [Código]
-- **Curso:** [nombre del curso]
-- **Docente:** [nombre]
+- **Nombre:** JOEL ANTONI QUISPE CRUZ
+- **Código:** 231213
+- **Curso:** CIENCIA DE DATOS I
+- **Docente:** FRED TORRES CRUZ
 - FINESI – UNA Puno, 2026-II
