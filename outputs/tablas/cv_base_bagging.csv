@@ -1,0 +1,46 @@
+escenario,familia,modelo,hiperparametros,metrica,media,error_estandar,n_pliegues
+completo,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,accuracy,0.9512150609569171,0.002918374215371935,5
+completo,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,bal_accuracy,0.8378833154626653,0.006165122251335011,5
+completo,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,roc_auc,0.9448096416038722,0.005070708821628229,5
+completo,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,sens,0.9775879286210363,0.0020249296889891084,5
+completo,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,spec,0.6981787023042941,0.012200560476726014,5
+completo,Bagging,bagging,-,accuracy,0.9569914329594723,0.0018355834760796848,5
+completo,Bagging,bagging,-,bal_accuracy,0.8448792682703721,0.0032396118102441286,5
+completo,Bagging,bagging,-,roc_auc,0.9665060760082086,0.0016244609748644002,5
+completo,Bagging,bagging,-,sens,0.9830336612762479,0.0012493741044950787,5
+completo,Bagging,bagging,-,spec,0.7067248752644962,0.005555334266400933,5
+completo,Línea base,logistica,-,accuracy,0.954288050692476,0.0015159893468654935,5
+completo,Línea base,logistica,-,bal_accuracy,0.8359423643099311,0.003918579285781022,5
+completo,Línea base,logistica,-,roc_auc,0.9698875716176522,0.0023648504243045706,5
+completo,Línea base,logistica,-,sens,0.9818166815892012,7.86207140804071e-4,5
+completo,Línea base,logistica,-,spec,0.690068047030661,0.0076205233137359015,5
+completo,Bagging,rf,mtry = 3; min_n = 2,accuracy,0.9600634411021627,0.0018561355545292258,5
+completo,Bagging,rf,mtry = 3; min_n = 2,bal_accuracy,0.8397056332983149,0.0023940236723911383,5
+completo,Bagging,rf,mtry = 3; min_n = 2,roc_auc,0.974600819925155,4.8462548397157384e-4,5
+completo,Bagging,rf,mtry = 3; min_n = 2,sens,0.9880596146782241,0.0014363506258120886,5
+completo,Bagging,rf,mtry = 3; min_n = 2,spec,0.6913516519184058,0.0034533537027777246,5
+completo,Bagging,rf_downsample,mtry = 3; min_n = 2,accuracy,0.9029237876195467,0.003904371052103867,5
+completo,Bagging,rf_downsample,mtry = 3; min_n = 2,bal_accuracy,0.9054432148132823,0.0018114038721529452,5
+completo,Bagging,rf_downsample,mtry = 3; min_n = 2,roc_auc,0.9732675000742004,9.28634238791503e-4,5
+completo,Bagging,rf_downsample,mtry = 3; min_n = 2,sens,0.902273202189255,0.004534376751137255,5
+completo,Bagging,rf_downsample,mtry = 3; min_n = 2,spec,0.9086132274373097,0.00391000741908318,5
+sin_p507,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,accuracy,0.9504787152912537,0.002206824212189601,5
+sin_p507,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,bal_accuracy,0.821138820211663,0.006267237222964909,5
+sin_p507,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,roc_auc,0.9374853037322878,0.01294968435376655,5
+sin_p507,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,sens,0.9805989241147948,0.0011229450749469846,5
+sin_p507,Línea base,arbol,cost_complexity = 6.11e-05; tree_depth = 15; min_n = 26,spec,0.6616787163085311,0.01190081683297197,5
+sin_p507,Bagging,bagging,-,accuracy,0.9567456572066283,0.001970454416352097,5
+sin_p507,Bagging,bagging,-,bal_accuracy,0.8343681126789265,0.004126956444361476,5
+sin_p507,Bagging,bagging,-,roc_auc,0.9625999502694703,0.0019417418572375846,5
+sin_p507,Bagging,bagging,-,sens,0.985207443469332,0.001310129351684334,5
+sin_p507,Bagging,bagging,-,spec,0.6835287818885212,0.007630753131684643,5
+sin_p507,Línea base,logistica,-,accuracy,0.9541659556410632,0.0010358629041178039,5
+sin_p507,Línea base,logistica,-,bal_accuracy,0.8293129648763872,0.007190503432389991,5
+sin_p507,Línea base,logistica,-,roc_auc,0.964893105429276,0.0016128479440267246,5
+sin_p507,Línea base,logistica,-,sens,0.9830452079488449,0.0014520784059784218,5
+sin_p507,Línea base,logistica,-,spec,0.6755807218039293,0.014629165830956217,5
+sin_p507,Bagging,rf,mtry = 6; min_n = 15,accuracy,0.9583430863393986,0.001633545161172653,5
+sin_p507,Bagging,rf,mtry = 6; min_n = 15,bal_accuracy,0.8335800126321495,0.0044405077278901,5
+sin_p507,Bagging,rf,mtry = 6; min_n = 15,roc_auc,0.969462131446491,8.044300449664482e-4,5
+sin_p507,Bagging,rf,mtry = 6; min_n = 15,sens,0.9873822936283522,0.0010766860555658777,5
+sin_p507,Bagging,rf,mtry = 6; min_n = 15,spec,0.6797777316359468,0.008913705533741772,5
