@@ -1,0 +1,16 @@
+# R / Positron
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Datos crudos de la ENAHO (pesados, se descargan con el script)
+data/raw/*
+!data/raw/.gitkeep
+*.zip
+*.dta
+*.sav
+
+# Sistema
+.DS_Store
+Thumbs.db
